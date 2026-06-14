@@ -1,0 +1,5 @@
+[build]
+buildCommand = "npm install --include=dev --prefix frontend && npm run build --prefix frontend"
+
+[deploy]
+startCommand = "npm run start --prefix backend"
