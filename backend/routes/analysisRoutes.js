@@ -3,7 +3,6 @@ const router = express.Router();
 const multer = require('multer');
 const path = require('path');
 const analysisController = require('../controllers/analysisController');
-const authenticateToken = require('../middleware/auth');
 
 const fs = require('fs');
 
@@ -42,7 +41,7 @@ const upload = multer({
 const uploadSingle = upload.single('resume');
 
 // POST /api/analyze-resume (Secured with authenticateToken)
-router.post('/analyze-resume', authenticateToken, (req, res, next) => {
+router.post('/analyze-resume', (req, res, next) => {
   uploadSingle(req, res, (err) => {
     if (err) {
       return res.status(400).json({ error: err.message });
